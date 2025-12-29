@@ -1,0 +1,1708 @@
+/* ===================================================
+   HOME PAGE (INDEX)
+   =================================================== */
+
+/* RESET KHUSUS HOME */
+
+
+.page-home *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, Arial, sans-serif;
+    
+}
+
+.page-home {
+    background: url('../css/img/bgimage.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+
+/* ================= APP LAYOUT ================= */
+
+.page-home .app{
+    display:flex;
+    max-width:1300px;
+    margin:auto;
+    padding-top:20px;
+}
+
+/* ================= SIDEBAR ================= */
+
+.page-home .sidebar{
+    width:220px;
+    background:#4f46e5;
+    border-right:1px solid #eee;
+    border-radius: 16px;
+    padding:20px;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.page-home .logo{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:30px;
+    text-align: center; 
+}
+
+.page-home .menu{
+    list-style:none;
+    color: #fff; 
+}
+
+.page-home .menu li{
+    padding:10px 12px;
+    margin-bottom:6px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.page-home .menu li:hover{
+    background: #4338ca;
+}
+
+.page-home .menu li.active{
+    background: #3730a3; 
+    font-weight:600;
+}
+
+.page-home .menu img.mini-avatar{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    vertical-align:middle;
+    margin-right:6px;
+}
+.page-home .feed{
+    flex:1;
+    padding:0 20px;
+}
+
+
+/* ================= FEED ================= */
+.page-home .post{
+    background:#fff;
+    border-radius:16px;
+    padding:14px;
+    margin-top:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.page-home .post-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.page-home .post-header img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.page-home .post-user{
+    font-weight:600;
+}
+
+.page-home .post-time{
+    font-size:12px;
+    color:#777;
+}
+
+.page-home .post-content{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.page-home .post-media img,
+.page-home .post-media video{
+    width:100%;
+    border-radius:12px;
+    max-height:420px;
+    object-fit:cover;
+}
+
+
+/* ================= STORY ================= */
+.page-home .stories{
+    background:#4f46e5;
+    padding:12px;
+    border-radius:14px;
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    box-shadow:0 6px 20px rgba(0,0,0,.05);
+}
+
+.page-home .story-item{
+    width:80px;
+    text-align:center;
+    flex-shrink:0;
+}
+
+.page-home .story-item img,
+.page-home .story-item video{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:50%;          /* ⬅️ KUNCI */
+    border:3px solid #b2ce69;
+}
+
+.page-home .story-item span{
+    display:block;
+    font-size:12px;
+    margin-top:6px;
+    color:#ffffff;
+}
+
+.story-modal{
+    position:fixed !important;
+    inset:0 !important;
+    background:rgba(0,0,0,.9) !important;
+    z-index:99999 !important;
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+}
+
+/* ================= SEARCH ================= */
+.page-home .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;  /* ⬅️ Vertically center ikon dan input */
+    gap: 8px;             /* jarak antara ikon dan input */
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2); /* supaya placeholder putih jelas */
+}
+
+.page-home .search-box input{
+    width:100%;
+    padding:8px 12px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background: rgba(255,255,255,0.2); /* transparan supaya tulisan putih kontras */
+    color:#fff;                            /* teks yang diketik juga putih */
+}
+
+
+.page-home .search-box input:focus{
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.8);
+}
+
+/* dropdown search results */
+.page-home .search-result{
+    display:none;
+    position:absolute;
+    top:45px;
+    left:0;
+    width:100%;
+    background:#fff;
+    border-radius:12px;         /* rounding lebih besar */
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    z-index:200;
+    overflow:hidden;
+}
+
+/* item */
+.page-home .search-item{
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition: background .2s;
+}
+
+.page-home .search-item:hover{
+    background:#f1f5ff;         /* warna hover lebih lembut, serasi dengan sidebar */
+}
+
+.page-home .search-item img{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.page-home .search-box input::placeholder {
+    color: #fff;       /* buat tulisan placeholder jadi putih */
+    opacity: 1;        /* pastikan opacity penuh supaya benar-benar terlihat */
+}
+
+
+/* ===================================================
+   CREATE POST PAGE (ANTI TABRAKAN)
+   =================================================== */
+
+.page-create{
+  min-height:100vh;
+  background: url('../css/img/bgimage.jpg') no-repeat center center fixed;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:40px;
+  font-family:Poppins, Arial, sans-serif;
+}
+
+/* wrapper */
+.page-create .create-wrapper{
+  width:100%;
+  max-width:600px;
+  padding:0 16px;
+}
+
+/* card */
+.page-create .create-post{
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+/* title */
+.page-create .create-post h3{
+  margin:0 0 12px;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* ================= TEXTAREA FIX TOTAL ================= */
+.page-create textarea{
+  width:100%;
+  min-height:70px;
+  border:none;                 /* ❌ hilangkan border dobel */
+  outline:none;
+  resize:none;
+  padding:6px 4px;
+  font-size:14px;
+  line-height:1.4;
+  background:transparent;
+  box-sizing:border-box;       /* ⬅️ PENTING */
+}
+
+/* ================= MEDIA BOX FIX TOTAL ================= */
+.page-create .media-box{
+  position:relative;
+  display:block;                 /* ⬅️ WAJIB */
+  width:100%;
+  height:0;                      /* ⬅️ trik aspect ratio */
+  padding-top:56.25%;            /* 16:9 */
+  margin-top:14px;
+
+  border:2px dashed #d1d5db;
+  border-radius:16px;
+  background:#f9fafb;
+  cursor:pointer;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+/* placeholder */
+.page-create .media-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#6b7280;
+  gap:6px;
+  font-size:22px;
+  pointer-events:none;            /* ⬅️ biar klik ke input */
+}
+
+.page-create .media-placeholder span{
+  font-size:13px;
+}
+
+/* media preview */
+.page-create .media-box img,
+.page-create .media-box video{
+  position:absolute;              /* ⬅️ KUNCI */
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+
+/* ketika ada media */
+.page-create .media-box.has-media{
+  border-style:solid;
+}
+
+.page-create .media-box.has-media .media-placeholder{
+  display:none;
+}
+
+.page-create .media-box.has-media img,
+.page-create .media-box.has-media video{
+  display:block;
+}
+
+
+/* ================= ACTION ================= */
+.page-create .actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:14px;
+}
+
+/* button */
+.page-create .post-btn{
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:10px 22px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s, transform .15s;
+}
+
+.page-create .post-btn:hover{
+  background:#1e40af;
+}
+
+.page-create .post-btn:active{
+  transform:scale(.96);
+}  
+/* ================= BACK TO HOME BUTTON ================= */
+.page-create .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap:6px;
+    padding:8px 16px;
+    background:#f3f4f6;
+    color:#2563eb;
+    border:1px solid #d1d5db;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition: background 0.2s, transform 0.15s, color 0.2s;
+    margin-bottom:16px; /* beri jarak dari form */
+}
+
+.page-create .back-btn:hover {
+    background:#e0e7ff;
+    color:#1e40af;
+    transform:scale(0.97);
+}
+
+.page-create .back-btn:active {
+    transform:scale(0.95);
+}
+
+
+
+/* ================= POST CARD ================= */
+
+.page-home .post-card{
+    background:#fff;
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.page-home .post-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.page-home .post-header img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.page-home .post-user{
+    font-weight:600;
+    font-size:14px;
+}
+
+.page-home .post-time{
+    font-size:12px;
+    color:#777;
+}
+
+.page-home .post-content{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.page-home .post-media img,
+.page-home .post-media video{
+    width:100%;
+    border-radius:12px;
+    margin-top:8px;
+}
+
+/* ================= POST ACTION ================= */
+.page-home .post-actions{
+    display:flex;
+    gap:16px;
+    margin-top:10px;
+    font-size:14px;
+    color:#444;
+}
+
+.page-home .post-actions span{
+    cursor:pointer;
+}
+
+.page-home .post-actions span:hover{
+    color:#4f46e5;
+}
+
+
+/* Hanya untuk page-home, jangan mengganggu friends.php */
+.page-home .rightbar {
+    width: 280px;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+}
+
+.page-home .suggest-card {
+    background: #4f46e5;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.page-home .suggest-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.page-home .suggest-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.page-home .suggest-user img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.page-home .add-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    background: #fff;
+    color: #4f46e5;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.page-home .rightbar-footer{
+    margin-top:14px;
+    padding-top:10px;
+    border-top:1px solid #eee;
+    text-align:center;
+    font-size:12px;
+    color:#ffffff;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+    .page-home .rightbar{
+        display:none;
+    }
+}
+
+@media(max-width:900px){
+    .page-home .sidebar{
+        display:none;
+    }
+
+    .page-home .feed{
+        margin:auto;
+    }
+}
+/* ================= COMMENT ================= */
+.page-home .comment-box{
+    margin-top:10px;
+}
+
+.page-home .comment-box input{
+    width:100%;
+    padding:10px 14px;
+    border-radius:20px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:16px; /* ⬅️ WAJIB 16px */
+}
+
+
+.page-home .comment-box input:focus{
+    border-color:#4f46e5;
+}
+
+
+/* === COMMENT MODAL FIX TOTAL === */
+
+.comment-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+  backdrop-filter: blur(6px);
+  animation: fadeIn .25s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.comment-modal.active{
+  display:flex;
+}
+
+
+
+
+/* container utama */
+.comment-sheet{
+  width:900px;
+  height:520px;
+  background:#fff;
+  border-radius:14px;
+  display:flex;
+  overflow:hidden;
+}
+
+
+
+/* kiri */
+.comment-left{
+  flex:1;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.comment-left img,
+.comment-left video{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+
+.comment-right{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+
+
+
+/* header */
+.comment-header{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  font-weight:600;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-shrink:0;   /* ⬅️ PENTING */
+}
+
+
+.comment-list{
+  flex:1;
+  overflow-y:auto;
+  padding:12px;
+}
+
+
+
+/* input */
+/* ================= COMMENT INPUT BEAUTIFY ================= */
+
+.comment-input{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border-top:1px solid #eee;
+  background:#fff;
+}
+
+/* INPUT */
+.comment-input input{
+  flex:1;
+  border:1px solid #ddd;
+  border-radius:24px;
+  padding:10px 14px;
+  font-size:14px;
+  outline:none;
+  transition:border .2s, box-shadow .2s;
+}
+
+.comment-input input:focus{
+  border-color:#4f46e5;
+  box-shadow:0 0 0 2px rgba(79,70,229,.15);
+}
+
+/* SEND BUTTON */
+.comment-input .send-btn{
+  background:#4f46e5;          /* PRIMARY */
+  color:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:22px;
+  font-size:14px;
+  cursor:pointer;
+  transition:background .2s, transform .15s, box-shadow .2s;
+}
+
+/* hover */
+.comment-input .send-btn:hover{
+  background:#4338ca;
+  box-shadow:0 6px 18px rgba(79,70,229,.35);
+}
+
+/* active */
+.comment-input .send-btn:active{
+  transform:scale(.95);
+}
+
+
+.comment-item{
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.comment-item img{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+
+.comment-item .comment-content{
+  font-size:14px;
+}
+
+
+/* ================= CHAT PAGE ================= */
+
+.page-chat{
+    margin:0;
+    background: url('../css/img/bgimage.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Poppins, Arial, sans-serif;
+}
+
+.page-chat *{
+    box-sizing:border-box;
+}
+
+/* Card */
+.page-chat .chat-card{
+    width:420px;
+    height:600px;
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    display:flex;
+    flex-direction:column;
+}
+
+/* Header */
+.page-chat .chat-header{
+    padding:15px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.page-chat .back-btn{
+    text-decoration:none;
+    font-size:18px;
+    color:#4f46e5;
+    font-weight:500;
+}
+
+.page-chat .chat-title{
+    font-weight:500;
+    color:#111;
+}
+
+/* Messages */
+.page-chat .chat-body{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    background:#f8fafc;
+}
+
+.page-chat .message{
+    max-width:75%;
+    padding:10px 14px;
+    border-radius:14px;
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.4;
+}
+
+.page-chat .me{
+    background:#4f46e5;
+    color:#fff;
+    margin-left:auto;
+    border-bottom-right-radius:4px;
+}
+
+.page-chat .friend{
+    background:#e5e7eb;
+    color:#111;
+    margin-right:auto;
+    border-bottom-left-radius:4px;
+}
+
+/* Input */
+.page-chat .chat-input{
+    padding:12px;
+    border-top:1px solid #eee;
+    display:flex;
+    gap:8px;
+}
+
+.page-chat .chat-input input{
+    flex:1;
+    padding:10px 14px;
+    border-radius:20px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:14px;
+}
+
+.page-chat .chat-input input:focus{
+    border-color:#4f46e5;
+}
+
+.page-chat .chat-input button{
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#22c55e;
+    color:#fff;
+    font-size:14px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.page-chat .chat-input button:hover{
+    opacity:.9;
+}
+
+
+/* ================= CREATE POST PAGE ================= */
+
+.page-create .app{
+    display:flex;
+    max-width:1200px;
+    margin:auto;
+    padding-top:20px;
+}
+
+/* Sidebar */
+.page-create .sidebar{
+    width:220px;
+    background:#fff;
+    border-right:1px solid #eee;
+    padding:20px;
+}
+
+.page-create .logo{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.page-create .menu{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.page-create .menu li{
+    padding:10px;
+    margin-bottom:6px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.page-create .menu li.active,
+.page-create .menu li:hover{
+    background:#eef2ff;
+}
+
+.page-create .mini-avatar{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    vertical-align:middle;
+    margin-right:6px;
+}
+
+/* Feed */
+.page-create .feed{
+    flex:1;
+    padding:0 20px;
+}
+
+.page-create .create-wrapper{
+    max-width:600px;
+    margin:auto;
+}
+
+/* Form */
+.page-create .create-post{
+    background:#fff;
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.page-create .create-post h3{
+    margin-bottom:12px;
+}
+
+/* Textarea */
+.page-create textarea{
+    width:100%;
+    min-height:120px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+    resize:none;
+    font-size:14px;
+}
+
+.page-create textarea:focus{
+    border-color:#4f46e5;
+}
+
+/* Preview */
+.page-create .preview-img{
+    width:100%;
+    margin-top:12px;
+    border-radius:12px;
+    max-height:400px;
+    object-fit:cover;
+}
+
+/* Actions */
+.page-create .actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+}
+
+.page-create .upload-btn{
+    cursor:pointer;
+    color:#4f46e5;
+    font-size:14px;
+}
+
+.page-create .upload-btn input{
+    display:none;
+}
+
+.page-create .post-btn{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    background:#4f46e5;
+    color:#fff;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.page-create .post-btn:hover{
+    opacity:.9;
+}
+
+
+/* ================= PAGE-FRIENDS ================= */
+body.page-friends {
+    font-family: Poppins, sans-serif;
+    background: url('../css/img/bgimage.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+body.page-friends .container {
+    max-width: 600px;
+    width: 90%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+body.page-friends .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.page-friends .header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #111;
+}
+
+body.page-friends .header a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #4f46e5;
+}
+
+body.page-friends .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-friends .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: #f9f9f9;
+}
+
+body.page-friends .user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.page-friends .user img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+}
+
+body.page-friends .actions a,
+body.page-friends .actions button {
+    margin-left: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    background: #4f46e5;
+    color: #fff;
+    transition: 0.2s;
+}
+
+body.page-friends .actions button:hover,
+body.page-friends .actions a:hover {
+    opacity: 0.8;
+}
+
+body.page-friends .section-title {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+body.page-friends .empty {
+    text-align: center;
+    color: #777;
+    padding: 15px;
+}
+
+body.page-friends .footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+body.page-friends .footer a {
+    display: inline-block;
+    text-decoration: none;
+    color: #4f46e5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e5e7eb;
+    transition: 0.2s;
+}
+
+body.page-friends .footer a:hover {
+    background: #d1d5db;
+}
+
+body.page-friends .logout-btn {
+    background: #ef4444;
+    color: #fff !important;
+}
+
+body.page-friends .logout-btn:hover {
+    background: #dc2626;
+}
+
+body.page-friends .user img.friend-avatar {
+    width: 50px;       /* sedikit lebih besar dari sebelumnya */
+    height: 50px;
+    border-radius: 50%; /* tetap bulat */
+    object-fit: cover;  /* proporsional */
+    border: 2px solid #e5e7eb; /* optional: border tipis */
+}
+body.page-friends .suggestion-avatar,
+body.page-friends .suggest-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+}
+/* ================= NOTIFICATIONS PAGE ================= */
+
+.page-notifications *{
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+.page-notifications body{
+    margin:0;
+    background:#f3f4f6;
+}
+
+/* ================= LAYOUT ================= */
+.page-notifications .app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.page-notifications .sidebar{
+    width:220px;
+    background:#fff;
+    border-right:1px solid #e5e7eb;
+    padding:20px;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.page-notifications .logo{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+.page-notifications .menu{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.page-notifications .menu li{
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:6px;
+}
+
+.page-notifications .menu li:hover{
+    background:#f3f4f6;
+}
+
+.page-notifications .menu li.active{
+    background:#eef2ff;
+    font-weight:600;
+}
+
+.page-notifications .menu a{
+    text-decoration:none;
+    color:#000;
+}
+
+/* ================= CONTENT ================= */
+.page-notifications .content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+.page-notifications .header{
+    position:sticky;
+    top:0;
+    background:#fff;
+    padding:16px 24px;
+    font-size:18px;
+    font-weight:600;
+    border-bottom:1px solid #e5e7eb;
+    z-index:10;
+}
+
+/* FEED */
+.page-notifications .feed{
+    padding:24px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* ================= NOTIF ================= */
+.page-notifications .notif-card{
+    width:100%;
+    max-width:800px;
+    background:#fff;
+    border-radius:14px;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.page-notifications .notif-card:hover{
+    background:#f9fafb;
+}
+
+.page-notifications .notif-card.unread{
+    background:#eef2ff;
+}
+
+.page-notifications .notif-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.page-notifications .notif-content{
+    flex:1;
+    font-size:15px;
+}
+
+.page-notifications .notif-content b{
+    font-weight:600;
+}
+
+.page-notifications .notif-time{
+    font-size:12px;
+    color:#777;
+    margin-top:4px;
+}
+
+.page-notifications .empty{
+    color:#777;
+    margin-top:60px;
+}
+
+/* ================= PROFILE PAGE ================= */
+
+.page-profile{
+    background: url('../css/img/bgimage.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family:Poppins;
+}
+
+.page-profile .profile-card{
+    max-width:420px;
+    margin:50px auto;
+    background:#fff;
+    border-radius:16px;
+    padding:24px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.page-profile .profile-card img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #6366f1;
+}
+
+.page-profile .profile-card h2{
+    margin:12px 0 5px;
+}
+
+.page-profile .profile-card p{
+    color:#555;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.page-profile .profile-actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+.page-profile .profile-actions a{
+    padding:10px 16px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+    color:#fff;
+}
+
+.page-profile .edit-btn{
+    background:#6366f1;
+}
+
+.page-profile .home-btn{
+    background:#9ca3af;
+}
+
+/* ================= STORY PAGE ================= */
+
+.page-story .story-wrapper{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:12px;
+}
+
+.page-story .story-item{
+    width:120px;
+    text-align:center;
+}
+
+.page-story .story-item img,
+.page-story .story-item video{
+    width:120px;
+    height:200px;
+    object-fit:cover;
+    border-radius:12px;
+}
+ 
+
+/* ================= VISIT USER PROFILE ================= */
+
+.page-user-profile{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:#f3f4f6;
+}
+
+.page-user-profile .profile-wrap{
+    max-width:500px;
+    margin:50px auto;
+    background:#fff;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.page-user-profile .profile-wrap img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.page-user-profile .profile-wrap h2{
+    margin:5px 0;
+}
+
+.page-user-profile .profile-actions button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    margin:5px;
+}
+
+.page-user-profile .add{
+    background:#2563eb;
+    color:#fff;
+}
+
+.page-user-profile .pending{
+    background:#facc15;
+    color:#000;
+}
+
+.page-user-profile .accept{
+    background:#16a34a;
+    color:#fff;
+}
+
+.page-user-profile .reject{
+    background:#dc2626;
+    color:#fff;
+}
+
+.page-user-profile .friend{
+    background:#9ca3af;
+    color:#fff;
+}
+
+.page-user-profile .back{
+    margin-top:20px;
+    display:inline-block;
+    color:#2563eb;
+    text-decoration:none;
+}
+
+/* ===== ALIAS UNTUK INDEX LAMA (ANTI BENTROK) ===== */
+
+.page-home .stories-wrapper{
+    all:unset;
+}
+
+.page-home .stories-wrapper{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    background:#fff;
+    padding:12px;
+    border-radius:14px;
+}
+
+.page-home .story-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #ec4899;
+}
+
+
+.page-home .story-username{
+    font-size:12px;
+    text-align:center;
+    margin-top:6px;
+}
+
+/* POST ALIAS */
+.page-home .post-text{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.page-home .post-image{
+    width:100%;
+    border-radius:12px;
+}
+
+/* RIGHTBAR ALIAS */
+.page-home .suggestion{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.page-home .suggest-avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+}
+
+/* SEARCH FIX */
+.page-home .search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background:transparent;
+}
+
+/* MATIKAN ZOOM / SCALE SAAT KLIK COMMENT */
+.post,
+.post * {
+    touch-action: manipulation;
+}
+
+.post-actions button {
+    transform: none !important;
+}
+
+.post:active {
+    transform: none !important;
+} 
+
+/* ================= POST ACTION (LIKE & COMMENT) ================= */
+
+.page-home .post-actions{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:12px;
+}
+
+/* tombol dasar */
+.page-home .action-btn{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  color:#444;
+  padding:6px 10px;
+  border-radius:20px;
+  transition:background .2s, transform .15s, color .2s;
+}
+
+/* icon */
+.page-home .action-btn .icon{
+  font-size:18px;
+  line-height:1;
+}
+
+/* hover */
+.page-home .action-btn:hover{
+  background:#f3f4f6;
+}
+
+/* klik */
+.page-home .action-btn:active{
+  transform:scale(.94);
+}
+
+/* LIKE KHUSUS */
+.page-home .like-btn:hover{
+  color:#e11d48;
+}
+
+/* jumlah like */
+.page-home .like-btn .count{
+  font-size:13px;
+  color:#666;
+}
+
+/* COMMENT */
+.page-home .comment-btn:hover{
+  color:#4f46e5;
+}
+
+/* ================= SEARCH RESULT ================= */
+.search-result {
+    position: absolute;
+    top: 100%;             /* berada tepat di bawah input */
+    left: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    display: none;         /* default hidden */
+    z-index: 9999;
+    padding: 8px 0;
+    transition: all 0.2s ease-in-out;
+}
+
+/* ITEM SEARCH */
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: #111;
+    transition: background 0.2s, transform 0.1s;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-item:hover {
+    background: #f0f0f0;
+    transform: translateX(2px);
+}
+
+/* AVATAR DI DALAM ITEM */
+.search-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    border: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+/* INFO DI DALAM ITEM */
+.search-info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* USERNAME */
+.search-username {
+    font-weight: 600;
+    font-size: 14px;
+    color: #111;
+}
+
+/* SUBTEXT / KETERANGAN TAMBAHAN */
+.search-subtext {
+    font-size: 12px;
+    color: #555;
+    margin-top: 2px;
+}
+
+/* EMPTY RESULT */
+.search-empty {
+    padding: 12px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    user-select: none;
+}
+
+/* SCROLLBAR MODERN */
+.search-result::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-result::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.15);
+    border-radius: 3px;
+}
+
+.search-result::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* RESPONSIVE FIX UNTUK MOBILE */
+@media(max-width: 768px) {
+    .search-result {
+        max-height: 250px;
+    }
+
+    .search-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .search-username {
+        font-size: 13px;
+    }
+
+    .search-subtext {
+        font-size: 11px;
+    }
+}
+ 
+
+.delete-btn{
+    color:red;
+}
+
+.delete-btn:hover{
+    background:#fee2e2;
+}
+
+
+
+/* footer */
+
+.footer {
+    width: 100%;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    text-align: center;
+    position: relative; 
+    bottom: 0;
+    font-size: 14px;
+
+    margin-top: 30px; /* ⬅️ jarak dari konten atas */
+}
+
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: #b2ce69;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Optional: Untuk desktop bisa satu baris */
+@media(min-width: 768px){
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 90%;
+        margin: auto;
+    }
+}
+
