@@ -44,11 +44,27 @@ $notif = mysqli_query($conn,"
 
         <?php while($n=mysqli_fetch_assoc($notif)): ?>
             <div class="notif-card <?= $n['is_read'] ? '' : 'unread' ?>"
-                 onclick="openNotif(<?= $n['id'] ?>,<?= $n['post_id'] ?>)">
+<?php if($n['type']=='friend'): ?>
+    onclick="openFriendNotif(<?= $n['id'] ?>)"
+<?php else: ?>
+    onclick="openPostNotif(<?= $n['id'] ?>,<?= $n['post_id'] ?>)"
+<?php endif; ?>
+>
+
+
                 <img src="uploads/avatar/<?= $n['avatar'] ?: 'default.png' ?>" class="notif-avatar">
                 <div class="notif-content">
                     <b><?= htmlspecialchars($n['username']) ?></b>
-                    <?= $n['type']=='comment' ? 'commented on your post' : 'liked your post' ?>
+                    <?php
+                    if ($n['type'] == 'comment') {
+                        echo "commented on your post";
+                    } elseif ($n['type'] == 'like') {
+                        echo "liked your post";
+                    } elseif ($n['type'] == 'friend') {
+                        echo "sent you a friend request";
+                    }
+                    ?>
+
                     <div class="notif-time"><?= $n['created_at'] ?></div>
                 </div>
             </div>
@@ -59,14 +75,27 @@ $notif = mysqli_query($conn,"
 </div>
 
 <script>
-function openNotif(id, post){
+function openPostNotif(id, post){
     fetch("post/read_notif.php",{
         method:"POST",
         headers:{"Content-Type":"application/x-www-form-urlencoded"},
         body:"id="+id
-    }).then(()=>{ location.href="index.php#post-"+post; });
+    }).then(()=>{
+        location.href = "index.php#post-"+post;
+    });
+}
+
+function openFriendNotif(id){
+    fetch("post/read_notif.php",{
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"id="+id
+    }).then(()=>{
+        location.href = "friends.php";
+    });
 }
 </script>
+
 
 </body>
 </html>

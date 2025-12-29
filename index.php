@@ -533,35 +533,39 @@ function deletePost(id){
 function addFriend(id){
     fetch("friend_add.php",{
         method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
         body:"friend_id="+id
     })
-    .then(r=>r.text())
-    .then(res=>{
+    .then(r => r.text())
+    .then(res => {
         console.log(res); // debugging
 
-        // 🔥 HAPUS LANGSUNG DARI UI
-        const item = document.getElementById("suggest-"+id);
-        if(item){
-            item.style.opacity = "0";
-            setTimeout(()=> item.remove(), 200);
+        if(res.trim() === "OK" || res.toLowerCase().includes("sent")){
+            const item = document.getElementById("suggest-"+id);
+            if(item){
+                const btn = item.querySelector(".add-btn");
+
+                if(btn){
+                    btn.innerText = "Requested";
+                    btn.disabled = true;
+                    btn.style.background = "#9ca3af";
+                }
+
+                // animasi hilang
+                item.style.opacity = "0";
+                setTimeout(() => item.remove(), 400);
+            }
+        } else {
+            alert(res);
         }
     })
-    .catch(err=>{
+    .catch(err => {
         alert("Gagal kirim request");
         console.error(err);
     });
 }
-
-const item = document.getElementById("suggest-"+id);
-const btn = item.querySelector(".add-btn");
-
-btn.innerText = "Requested";
-btn.disabled = true;
-btn.style.background = "#9ca3af";
-
-setTimeout(()=> item.remove(), 500);
-
 
 
 // ===== DELETESTORY =====
